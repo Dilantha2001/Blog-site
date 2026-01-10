@@ -1,0 +1,2 @@
+MONGO_URL=mongodb+srv://admin:123@cluster0.ltfyuxg.mongodb.net/?appName=Cluster0
+PORT=4000
