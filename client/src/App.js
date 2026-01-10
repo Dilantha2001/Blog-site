@@ -11,12 +11,14 @@ import BlogDetails from './pages/BlogDetails';
 import Single_Post from './pages/Single_Post';
 import { Toaster } from 'react-hot-toast';
 import { useState } from 'react';
+import Footer from './components/Footer';
 
 const PrivateRoute = ({ authActions }) => {
   return authActions ?
     <>
       <Header />
       <Outlet />
+      <Footer/>
     </>
     : <Navigate replace to="/login" />
 }
