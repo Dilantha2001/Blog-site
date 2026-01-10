@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "deep-beanbag-483908-p3",
+  "private_key_id": "03129947cc6f1cc7e4ef4f6d10d589dfc15dc751",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDB8AH/WuXF1Lob\n+xawTRHiVItiCgAJ7vV7W0og8PLRl+7+JS4ZnS0kje2E7FPrHv35VAswUBXFKKcN\nqyNW25vCIwGe38FeGHSneJojUBRC3d/GgEtt1C/8BnIN1necezNyC9A0VVO2F3FP\nUce5+kF1RHHp8eadp7rm09SoH/4ok3jNg2vqT0eWMjFzFE8OgsfX5v+I5zM/phBo\n1nJNGZZ1TM9Y7Qw+A9CQLl34x4+W9GVUkxP/wJ2G9VoPbK8B1CVDzcpeoBLb/t4i\nvIjioCe4WSt3x8io2aiUcDCobDe2GsG9MmRPaya4/zitSqw3XHIrLzPHSI0Jn1o4\nApgIUadNAgMBAAECggEAWlwAIkDww778w6K2jIgsJ/7qPlCYeghbWhFLtZNuH1eh\n48ng89A2w0xZeVA/PVJgVPXijK0Tp5vsUcMGIScLKGX1EFgCmVvdplXbw05BUnJc\nG/mUq2RswwkhxO7DJiaE7sMwS+Hhsfq0MZfR7gX6z6+HP9AUeio3O+tAruDRI4fa\nA7oOk6LtKs22viC98mdlvsHrQnSf+GtxNIU3wSzXSlPZZNHtZwOtT85RDuW3L63p\nhhbfeoPePB7T8YseHKRMAOCBWYSq4TI88Rfz1aRmfZnuD5hIaUmNn/w8LOtKVr1t\n0J33qbbm3N88gXyUub/uRwcFawl8LcGU8QUyj6J2RQKBgQD0PWc4ymYofHv+ZJ1F\nwn70z5liCNedsKpTfvpEeC2QO7uj9tIcnPIRxeZL5mpkjAL+h3DSI5yLA//oOd+j\nm/PVVwDPjpE9bhjyLMkL17AgVIupMcwnIwuuCarHk02HHC6uJlc83vF4wi4o3mWJ\nQaKyk/2ePp0SugTBL8L6ExJZcwKBgQDLRo7r34TG9IfMfXq/7ctu+oXjJl8o7dFT\nzCcT6f5wjjNZNB4E+ZF6e62MrMmWRuLwEdGzY/Br80SWYEtX6SWMfP+IQ63YqIAD\n5M6d898q+qqGqX768JKnzlZoRr+KKUMnlZVj0oLQJZj4h1R9G7t5qVeXtpJzRDqj\nm4jJQOLMPwKBgDpQ7vSAXyQLlQ+ItoSRi/6oEtd1hQYByKlnCBqRF0/48zSTGlf6\noVHdDr/QpFadl5lufWGvXxFSQygPqXZHJlEqFOd6AvPH9ezdBKPvO/58MVyUp0ow\n8/j6FezRHxHDiOHMBchi8wUCWEMp1tSO92nsLAI8sQRnpfr6jHNpWlhBAoGAVbfn\nROf4ob00FrNDM/QeuSnDk8n2jtfaUa/hOrCNrwEH/jHQBuEGy9Ojl5K1Xz19LScW\nesNF+v+WiKMKooOaZefACcIgaSCE+x9dUZYpIYKarjaDaWZRMZn9LfPHiYdk3ihh\n2rpGl2eDXioTIr6zC9axLTS8BQdcgulvgQ5vlRkCgYB1W+EdBfiBzYko7rOmpU/N\nABkTkY3AnYvfgGSlK4xVncuCEgM3hTwZzcO0xDcGAMGQVuzr7oEVjePHtEKolARy\nrqmY49tzJOcThQ3aiMQBawd5afrGD25Rtj0RVZ0ci0JPNk0ccdx0FzXZmOknJtdt\nH7RMzuNjNGjedILEXjEYYg==\n-----END PRIVATE KEY-----\n",
+  "client_email": "mern-blog-uploader@deep-beanbag-483908-p3.iam.gserviceaccount.com",
+  "client_id": "104519056639051896336",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/mern-blog-uploader%40deep-beanbag-483908-p3.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
