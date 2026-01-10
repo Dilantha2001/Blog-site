@@ -37,7 +37,7 @@ const UserBlogs = () => {
           title={blog.title}
           description={blog.description}
           // image={require(`../uploads/${blog?.image}`)}
-          image={'http://localhost:4000/uploads/'+ blog?.image}
+         image={blog?.image}
           username={blog.user.username}
           time={blog.createdAt}
         />))) : (
