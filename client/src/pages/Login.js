@@ -1,113 +1,176 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Box, Typography, TextField, Button } from '@mui/material';
+import { Box, Typography, TextField, Button, Divider, Paper } from '@mui/material';
 import { useDispatch } from 'react-redux';
 import { authActions } from '../Store';
 import toast from 'react-hot-toast';
 import { baseUrl } from '../URL';
+import GoogleIcon from '@mui/icons-material/Google'; // Install @mui/icons-material
 import logo from "../photos/logo.png";
-
+import { auth, googleProvider } from '../firebaseConfig';
+import { signInWithPopup } from 'firebase/auth';
 const Login = ({ isUserAuthenticated }) => {
   const navigate = useNavigate();
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
+  const [inputs, setInputs] = useState({ email: '', password: '' });
 
-  const [inputs, setInputs] = useState({
-    email: '',
-    password: ''
-  })
+  const handleChange = (e) => {
+    setInputs(prev => ({ ...prev, [e.target.name]: e.target.value }));
+  };
 
-  function handleChange(e) {
-    setInputs(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value
-    }))
-  }
-
-  async function handleSubmit(event) {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-
     const response = await fetch(`${baseUrl}/api/v1/user/login`, {
       method: "POST",
-      body: JSON.stringify({
-        email: inputs.email,
-        password: inputs.password
-      }),
+      body: JSON.stringify(inputs),
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include'
-    })
-    if (response.status === 201) {
-      const data = await response.json()
-      localStorage.setItem("userId", data?.user._id)
-      dispatch(authActions.login())
-      toast.success('Login successful');
-      isUserAuthenticated(true)
-      navigate("/")
+    });
+
+    if (response.status === 200 || response.status === 201) {
+      const data = await response.json();
+      localStorage.setItem("userId", data?.user._id);
+      dispatch(authActions.login());
+      toast.success('Welcome Back!');
+      isUserAuthenticated(true);
+      navigate("/");
     } else {
-      toast.success('Login failed');
+      toast.error('Invalid email or password');
     }
+  };
+
+  // Google Login Function (Firebase base)
+const handleGoogleLogin = async () => {
+  try {
+    // 1. Google Popup එක ඕපන් වෙනවා
+    const result = await signInWithPopup(auth, googleProvider);
+    const user = result.user; // මෙතන තමයි user ගේ නම, email, photo තියෙන්නේ
+
+    // 2. ඔයාගේ Backend එකට මේ data ටික යවන්න
+    const response = await fetch(`${baseUrl}/api/v1/user/google-auth`, {
+      method: "POST",
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: user.displayName,
+        email: user.email,
+        profilePic: user.photoURL
+      })
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      localStorage.setItem("userId", data?.user._id);
+      dispatch(authActions.login());
+      toast.success('Google Login Successful!');
+      navigate("/");
+    }
+  } catch (error) {
+    console.error(error);
+    toast.error("Google login failed!");
   }
-
-
-
-
+};
   return (
-    <>
-      <form onSubmit={handleSubmit}>
-        <Box maxWidth={450}
-          display={'flex'}
-          flexDirection={'column'}
-          alignItems={'center'}
-          justifyContent={'center'}
-          margin={'auto'}
-          marginTop={5}
-          boxShadow={"10px 10px 20px #ccc"}
-          padding={5}
-          borderRadius={5}
+    <Box 
+      sx={{ 
+        height: '90vh', 
+        display: 'flex', 
+        alignItems: 'center', 
+        justifyContent: 'center',
+        background: '#f4f7fe' 
+      }}
+    >
+      <Paper 
+        elevation={6} 
+        sx={{ 
+          padding: 4, 
+          width: '100%', 
+          maxWidth: 400, 
+          borderRadius: 4, 
+          textAlign: 'center' 
+        }}
+      >
+        <img src={logo} alt="logo" style={{ height: 50, marginBottom: 10 }} />
+        <Typography variant="h5" fontWeight="700" gutterBottom>
+          Blog App
+        </Typography>
+        <Typography variant="body2" color="textSecondary" mb={3}>
+          Please enter your details to login
+        </Typography>
+
+        <form onSubmit={handleSubmit}>
+          <TextField
+            fullWidth
+            label="Email Address"
+            name="email"
+            type="email"
+            variant="outlined"
+            margin="normal"
+            value={inputs.email}
+            onChange={handleChange}
+            required
+            sx={{ '& .MuiOutlinedInput-root': { borderRadius: 3 } }}
+          />
+          <TextField
+            fullWidth
+            label="Password"
+            name="password"
+            type="password"
+            variant="outlined"
+            margin="normal"
+            value={inputs.password}
+            onChange={handleChange}
+            required
+            sx={{ '& .MuiOutlinedInput-root': { borderRadius: 3 } }}
+          />
+
+          <Button
+            fullWidth
+            type="submit"
+            variant="contained"
+            sx={{ 
+              mt: 2, 
+              mb: 2, 
+              py: 1.5, 
+              borderRadius: 3, 
+              backgroundColor: '#000',
+              '&:hover': { backgroundColor: '#333' }
+            }}
+          >
+            Login
+          </Button>
+        </form>
+
+        <Divider sx={{ my: 2 }}>OR</Divider>
+
+        <Button
+          fullWidth
+          variant="outlined"
+          startIcon={<GoogleIcon />}
+          onClick={handleGoogleLogin}
+          sx={{ 
+            py: 1.5, 
+            borderRadius: 3, 
+            textTransform: 'none',
+            borderColor: '#ddd',
+            color: '#555'
+          }}
         >
+          Sign in with Google
+        </Button>
 
-          <img className='logo-photo' style={{ height: "60px", width: "50px", paddingBottom: "10px" }} src={logo} />
-          <h3 className='blog-app-heading' style={{ paddingBottom: "10px" }}> Blog App</h3>
-          <div className='field-group'>
-            <span className='icon'>
-              <i class="uil uil-at"></i>
-            </span>
-            <input
-              className='input-field'
-              type="email"
-              placeholder="Email"
-              value={inputs.email}
-              onChange={handleChange}
-              name="email"
-              required
-            // style={{ margin: 'normal' }}
-            />
-          </div>
-          <div className='field-group'>
-            <span className='icon'>
-              <i class="uil uil-key-skeleton-alt"></i>
-            </span>
-            <input
-              className='input-field'
-              type="password"
-              placeholder='Password'
-              value={inputs.password}
-              onChange={handleChange}
-              name='password'
-              required
-            // style={{ margin: 'normal' }}
-            />
-          </div>
+        <Typography variant="body2" sx={{ mt: 3 }}>
+          Don't have an account? 
+          <Button 
+            onClick={() => navigate('/register')} 
+            sx={{ fontWeight: 'bold', textTransform: 'none' }}
+          >
+            Create One
+          </Button>
+        </Typography>
+      </Paper>
+    </Box>
+  );
+};
 
-          {/* <TextField placeholder='Email' value={inputs.email} onChange={handleChange} name='email' margin='normal' type='email' required /> */}
-          {/* <TextField placeholder='Password' value={inputs.password} onChange={handleChange} name='password' margin='normal' type='password' required /> */}
-
-          <button type='submit' variant='contained' style={{ background: "#000", marginTop: "20px", width: "70px", borderRadius: "25px" }}>Login</button>
-          <button onClick={() => navigate('/register')} style={{ background: "none", color: "#000" }}>Don't Have An Account? <span style={{ textDecoration: "Underline", fontWeight: "700" }}> Create One</span> </button>
-
-        </Box>
-      </form>
-    </>
-  )
-}
-
-export default Login
+export default Login;

@@ -105,3 +105,35 @@ exports.loginController = async(req,res) => {
         })
     }
  }
+
+ // Me kalla controllers/userController.js anthimata paste karanna
+exports.googleAuthController = async (req, res) => {
+    try {
+        const { username, email, profilePic } = req.body;
+        let user = await userModel.findOne({ email });
+
+        if (!user) {
+            // User nathi nisa aluth user kenek hadanawa
+            const hashedPassword = await bcrypt.hash(Math.random().toString(36), 10);
+            user = new userModel({ 
+                username, 
+                email, 
+                password: hashedPassword,
+                profilePic // Schema eke profilePic kiyala field ekak thiyenna ona
+            });
+            await user.save();
+        }
+
+        // Token eka hadala yawanna (Oyaage anith login eke thiyena widiyatama)
+        jwt.sign({ email, id: user._id }, secret, {}, (err, token) => {
+            if (err) throw err;
+            res.cookie('token', token).status(200).json({
+                success: true,
+                user,
+                token
+            });
+        });
+    } catch (err) {
+        res.status(500).send({ success: false, message: "Error", err });
+    }
+};
