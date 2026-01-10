@@ -142,3 +142,34 @@
     height: 250px;
   }
 }
+
+.subscribe-form {
+  display: flex;
+  margin-top: 15px;
+}
+
+.subscribe-form input {
+  padding: 10px;
+  border: none;
+  border-radius: 4px 0 0 4px;
+  width: 70%;
+  outline: none;
+}
+
+.subscribe-form button {
+  padding: 10px;
+  background-color: #ff4757; /* Or any color you like */
+  color: white;
+  border: none;
+  border-radius: 0 4px 4px 0;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.subscribe-form button:hover {
+  background-color: #ff6b81;
+}
+
+.subscribe-form button:disabled {
+  background-color: #ccc;
+}
